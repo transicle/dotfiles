@@ -5,7 +5,7 @@
 
 **Install**
 ```sh
-bash -c 'set -o pipefail; curl -fsSL https://raw.githubusercontent.com/transicle/dotfiles/refs/heads/main/download.sh | bash'
+bash <(curl -fsSL https://raw.githubusercontent.com/transicle/dotfiles/refs/heads/main/download.sh)
 ```
 
 **Restore Your Old Config**
@@ -16,7 +16,6 @@ bash -c 'set -o pipefail; curl -fsSL https://raw.githubusercontent.com/transicle
 ## Todo
 
 - Automatically setup Zen browser
-- Stop using Equicord from Flatpak
 
 ## Keybinds :3c
 
@@ -27,7 +26,7 @@ bash -c 'set -o pipefail; curl -fsSL https://raw.githubusercontent.com/transicle
 | `Super + Q` | Open Terminal (kitty) |
 | `Super + E` | Open File Manager (dolphin) |
 | `Super + B` | Open browser (Zen) |
-| `Super + D` | Open Discord (Equibop) |
+| `Super + D` | Open Discord (Discord Canary) |
 | `Super + I` | Open VS Code (AUR binary) |
 | `Super + L` | Toggle App Launcher (ulauncher) |
 | `Super + Shift + S` | Screenshot (saves locally and to clipboard) |

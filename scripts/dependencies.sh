@@ -21,6 +21,8 @@ PACMAN_DEPS=(
     easyeffects
     zellij
     ttf-jetbrains-mono-nerd
+    otf-geist-mono-nerd
+    pavucontrol
     pipewire
     pipewire-alsa
     pipewire-pulse
@@ -53,10 +55,7 @@ PACMAN_DEPS=(
 AUR_DEPS=(
     ulauncher
     visual-studio-code-bin
-)
-
-FLATPAK_DEPS=(
-    org.equicord.equibop
+    discord-canary
 )
 
 run sudo pacman -S --needed --noconfirm "${PACMAN_DEPS[@]}"
@@ -72,7 +71,7 @@ if [[ -n "$ZSH_PATH" ]]; then
         printf '%s\n' "$ZSH_PATH" | sudo tee -a /etc/shells >/dev/null
     fi
     if [[ "${SHELL:-}" != "$ZSH_PATH" ]]; then
-        run chsh -s "$ZSH_PATH"
+        run sudo chsh -s "$ZSH_PATH" "$USER"
     else
         echo "==> zsh is already the default shell"
     fi
@@ -118,17 +117,6 @@ for pkg in "${AUR_DEPS[@]}"; do
     aur_install "$pkg"
 done
 
-if ! command -v flatpak >/dev/null 2>&1; then
-    run sudo pacman -S --needed --noconfirm flatpak
-fi
-
-run flatpak remote-add --user --if-not-exists flathub \
-    https://flathub.org/repo/flathub.flatpakrepo
-
-for pkg in "${FLATPAK_DEPS[@]}"; do
-    run flatpak install --user --noninteractive --or-update flathub "$pkg"
-done
-
 printf '==> Installing Zen Browser\n'
 zen_script=$(mktemp)
 trap 'rm -f -- "$zen_script"' EXIT
@@ -137,7 +125,6 @@ run sh "$zen_script"
 
 mkdir -p -- "$HOME/Downloads"
 run xdg-user-dirs-update
-run flatpak override --user --filesystem=xdg-download org.equicord.equibop
 
 printf '==> Setup complete\n'
 printf '==> Default shell: %s\n' "$ZSH_PATH"

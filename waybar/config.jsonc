@@ -21,7 +21,7 @@
         "interval": 60,
         "tooltip": false
     },
-    "workspaces": {
+    "hyprland/workspaces": {
         "format": "{icon}",
         "format-icons": {
             "1": "1",

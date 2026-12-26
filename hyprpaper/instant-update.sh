@@ -21,6 +21,11 @@ fi
 
 WALLPAPER="${WALLPAPERS[0]}"
 
+for _ in $(seq 1 30); do
+    hyprctl hyprpaper listactive &>/dev/null && break
+    sleep 1
+done
+
 monitor_json=$(hyprctl monitors -j)
 monitor_names=$(jq -r '.[].name' <<< "$monitor_json")
 if [[ -z "$monitor_names" ]]; then

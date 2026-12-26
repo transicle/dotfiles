@@ -5,11 +5,11 @@ local BINDS = {
     {MAIN_MOD .. " + Q",          hl.dsp.exec_cmd("kitty")},
     {MAIN_MOD .. " + E",          hl.dsp.exec_cmd("dolphin")},
     {MAIN_MOD .. " + B",          hl.dsp.exec_cmd("~/.tarball-installations/zen/zen")},
-    {MAIN_MOD .. " + D",          hl.dsp.exec_cmd("flatpak run org.equicord.equibop")},
+    {MAIN_MOD .. " + D",          hl.dsp.exec_cmd("discord-canary")},
     {MAIN_MOD .. " + I",          hl.dsp.exec_cmd("code")},
     {MAIN_MOD .. " + L",          hl.dsp.exec_cmd("ulauncher-toggle --hide-window --no-window-shadow")},
-    {MAIN_MOD .. " + SHIFT + S",  hl.dsp.exec_cmd('grim -g "$(slurp)" - | tee ~/Pictures/screenshot-$(date +%s).png | wl-copy')},
-    {MAIN_MOD .. " + SHIFT + D",  hl.dsp.exec_cmd('grim -g "$(slurp -o)" - | tee ~/Pictures/screenshot-$(date +%s).png | wl-copy')},
+    {MAIN_MOD .. " + SHIFT + S",  hl.dsp.exec_cmd([[sh -c 'geom=$(slurp) || exit 0; [ -n "$geom" ] && grim -g "$geom" - | tee "$HOME/Pictures/screenshot-$(date +%s).png" | wl-copy']])},
+    {MAIN_MOD .. " + SHIFT + D",  hl.dsp.exec_cmd([[sh -c 'geom=$(slurp -o) || exit 0; [ -n "$geom" ] && grim -g "$geom" - | tee "$HOME/Pictures/screenshot-$(date +%s).png" | wl-copy']])},
 
     -- Window
     {MAIN_MOD .. " + C",          hl.dsp.window.close()},

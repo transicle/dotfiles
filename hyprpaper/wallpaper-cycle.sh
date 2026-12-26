@@ -9,7 +9,7 @@ exec 9>"$HOME/.cache/dotfiles-wallpaper-cycle.lock"
 flock -n 9 || exit 0
 
 for i in $(seq 1 30); do
-    hyprctl hyprpaper listloaded &>/dev/null && break
+    hyprctl hyprpaper listactive &>/dev/null && break
     sleep 1
 done
 
@@ -19,7 +19,6 @@ if [[ ! -d "$WALLPAPER_DIR" ]]; then
 fi
 
 INDEX=0
-PREV=""
 
 while true; do
     mapfile -t WALLPAPERS < <(
@@ -37,8 +36,6 @@ while true; do
     INDEX=$((INDEX % ${#WALLPAPERS[@]}))
     CURRENT="${WALLPAPERS[$INDEX]}"
 
-    hyprctl hyprpaper preload "$CURRENT" &>/dev/null
-
     monitor_json=$(hyprctl monitors -j 2>/dev/null) || monitor_json='[]'
     monitor_names=$(jq -r '.[].name' <<< "$monitor_json" 2>/dev/null) || monitor_names=""
     while IFS= read -r monitor; do
@@ -46,11 +43,6 @@ while true; do
         hyprctl hyprpaper wallpaper "$monitor,$CURRENT" &>/dev/null
     done <<< "$monitor_names"
 
-    if [[ -n "$PREV" ]]; then
-        hyprctl hyprpaper unload "$PREV" &>/dev/null
-    fi
-
-    PREV="$CURRENT"
     INDEX=$(( (INDEX + 1) % ${#WALLPAPERS[@]} ))
 
     sleep "$INTERVAL"

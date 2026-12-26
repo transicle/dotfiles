@@ -3,27 +3,37 @@ local DBUS_ENV           = "dbus-update-activation-environment --systemd WAYLAND
 local SYSTEMCTL_ENV      = "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
 local POLKIT             = "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 local SWAYNC             = "swaync"
-local SWAYNC_MONITOR     = "swaync-client --change-noti-monitor HDMI-A-1"
+local SWAYNC_MONITOR     = "sh -c 'for _ in $(seq 1 20); do swaync-client -c >/dev/null 2>&1 && break; sleep 0.25; done; swaync-client --change-noti-monitor HDMI-A-1 >/dev/null 2>&1 || true'"
 local ULAUNCHER          = "ulauncher --hide-window --no-window-shadow"
 local MOUNT_GDRIVE       = "~/.scripts/mount_gdrive.sh"
 local KWALLET            = "/usr/lib/pam_kwallet_init"
 local COPYQ              = "copyq"
 local EASYEFFECTS        = "easyeffects --hide-window"
 local XRANDR_PRIMARY     = "xrandr --output HDMI-A-1 --primary"
-local WALLPAPER          = "hyprpaper"
+local WALLPAPER          = "hyprpaper -c ~/.config/hyprpaper/hyprpaper.conf"
 local WALLPAPER_CYCLE    = "bash ~/.config/hyprpaper/wallpaper-cycle.sh"
 local WALLPAPER_INSTANT  = "bash ~/.config/hyprpaper/instant-update.sh"
 local WAYBAR             = "waybar"
 
-local DISCORD = "org.equicord.equibop"
+local DISCORD = "discord-canary"
 
 local startup_discord_target
 local startup_apps_started = false
 
+local function file_exists(path)
+    local expanded = path:gsub("^~", os.getenv("HOME") or "")
+    local f = io.open(expanded, "r")
+    if f then
+        f:close()
+        return true
+    end
+    return false
+end
+
 local function exec(name, cmd, rules)
     local ok, err = pcall(hl.exec_cmd, cmd, rules)
     if not ok then
-        hl.log_error(("[autostart] failed to run %s (%s): %s"):format(name, cmd, err))
+        io.stderr:write(("[autostart] failed to run %s (%s): %s\n"):format(name, cmd, err))
     end
 end
 
@@ -33,14 +43,18 @@ hl.on("hyprland.start", function()
     end
     startup_apps_started = true
 
-    exec("XDG_PORTAL", XDG_PORTAL)
+    if file_exists(XDG_PORTAL) then
+        exec("XDG_PORTAL", XDG_PORTAL)
+    end
     exec("DBUS_ENV", DBUS_ENV)
     exec("SYSTEMCTL_ENV", SYSTEMCTL_ENV)
     exec("POLKIT", POLKIT)
     exec("SWAYNC", SWAYNC)
     exec("SWAYNC_MONITOR", SWAYNC_MONITOR)
     exec("ULAUNCHER", ULAUNCHER)
-    exec("MOUNT_GDRIVE", MOUNT_GDRIVE)
+    if file_exists(MOUNT_GDRIVE) then
+        exec("MOUNT_GDRIVE", MOUNT_GDRIVE)
+    end
     exec("KWALLET", KWALLET)
     exec("COPYQ", COPYQ)
     exec("EASYEFFECTS", EASYEFFECTS)
@@ -56,12 +70,12 @@ hl.on("hyprland.start", function()
         workspace = "2",
         expires = os.time() + 60,
     }
-    exec("DISCORD", "flatpak run " .. DISCORD)
+    exec("DISCORD", DISCORD)
 end)
 
 hl.on("window.open", function(window)
     local class = (window.initial_class or window.class or ""):lower()
-    local is_discord = class == "equibop" or class == "discord"
+    local is_discord = class == "discord-canary" or class == "discord"
     local target = startup_discord_target
     if is_discord and target and os.time() <= target.expires then
         hl.dispatch(hl.dsp.window.move({

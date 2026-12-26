@@ -39,7 +39,7 @@ hl.window_rule({
 
 hl.window_rule({
     name  = "windowrule-1",
-    match = { class = "^(vesktop|equibop|discord)$" },
+    match = { class = "^(vesktop|discord-canary|discord)$" },
     opacity = "0.7 0.7",
 })
 
