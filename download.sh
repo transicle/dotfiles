@@ -24,6 +24,7 @@ bash "$repo_root/scripts/downloaders/download-waybar.sh"
 bash "$repo_root/scripts/downloaders/download-helix.sh"
 bash "$repo_root/scripts/downloaders/download-zshrc.sh"
 bash "$repo_root/scripts/downloaders/download-starship.sh"
+bash "$repo_root/scripts/downloaders/download-ulauncher.sh"
 
 bash "$repo_root/scripts/config/config-files.sh"
 bash "$repo_root/scripts/config/config-session.sh"
