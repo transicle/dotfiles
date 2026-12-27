@@ -95,19 +95,21 @@ if [[ -d /var/lib/AccountsService/users || "$DM_SERVICE" == "gdm.service" || "$D
 fi
 
 if [[ "$DM_SERVICE" == "cosmic-greeter.service" || -d /var/lib/cosmic-greeter ]]; then
-    COSMIC_STATE_DIR="/var/lib/cosmic-greeter/.local/state/cosmic/com.system76.CosmicGreeter/v1"
-    TMP_USER="$(mktemp)"
-    TMP_USERS="$(mktemp)"
-    printf '"%s"\n' "$TARGET_USER" > "$TMP_USER"
-    printf '[\n    (\n        uid: %s,\n        last_session: Some("%s"),\n    ),\n]\n' "$TARGET_UID" "$SESSION_DISPLAY_NAME" > "$TMP_USERS"
-    sudo mkdir -p "$COSMIC_STATE_DIR"
-    sudo install -m 644 "$TMP_USER" "$COSMIC_STATE_DIR/last_user"
-    sudo install -m 644 "$TMP_USERS" "$COSMIC_STATE_DIR/users"
-    if id cosmic-greeter >/dev/null 2>&1; then
-        sudo chown -R cosmic-greeter:cosmic-greeter /var/lib/cosmic-greeter/.local
+    if [[ "$TARGET_UID" =~ ^[1-9][0-9]*$ ]]; then
+        COSMIC_CONFIG_DIR="/var/lib/cosmic-greeter/.config/cosmic/com.system76.CosmicGreeter/v1"
+        TMP_USER="$(mktemp)"
+        TMP_USERS="$(mktemp)"
+        printf 'Some(%s)\n' "$TARGET_UID" > "$TMP_USER"
+        printf '{\n    %s: (\n        uid: %s,\n        last_session: Some("%s"),\n    ),\n}\n' "$TARGET_UID" "$TARGET_UID" "$SESSION_DISPLAY_NAME" > "$TMP_USERS"
+        sudo mkdir -p "$COSMIC_CONFIG_DIR"
+        sudo install -m 644 "$TMP_USER" "$COSMIC_CONFIG_DIR/last_user"
+        sudo install -m 644 "$TMP_USERS" "$COSMIC_CONFIG_DIR/users"
+        if id cosmic-greeter >/dev/null 2>&1; then
+            sudo chown -R cosmic-greeter:cosmic-greeter /var/lib/cosmic-greeter/.config
+        fi
+        rm -f -- "$TMP_USER" "$TMP_USERS"
+        printf '==> Configured cosmic-greeter default session to %s\n' "$SESSION_DISPLAY_NAME"
     fi
-    rm -f -- "$TMP_USER" "$TMP_USERS"
-    printf '==> Configured cosmic-greeter default session to %s\n' "$SESSION_DISPLAY_NAME"
 fi
 
 if [[ "$DM_SERVICE" == "sddm.service" || -f /var/lib/sddm/state.conf ]]; then
