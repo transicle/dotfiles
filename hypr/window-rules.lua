@@ -55,3 +55,17 @@ hl.layer_rule({
     blur  = true,
     ignore_alpha = 0.5,
 })
+
+hl.layer_rule({
+    name  = "swaync-control-center-blur",
+    match = { namespace = "swaync-control-center" },
+    blur  = true,
+    ignore_alpha = 0.5,
+})
+
+hl.layer_rule({
+    name  = "swaync-notification-window-blur",
+    match = { namespace = "swaync-notification-window" },
+    blur  = true,
+    ignore_alpha = 0.5,
+})

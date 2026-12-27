@@ -11,7 +11,7 @@ window#waybar {
 #waybar>box>box.modules-left>*,
 #waybar>box>box.modules-center>*,
 #waybar>box>box.modules-right>* {
-    background: rgba(30, 30, 46, 0.60);
+    background: rgba(24, 24, 24, 0.88);
     border-radius: 8px;
     margin: 0 2px;
     padding: 0 10px;
@@ -43,7 +43,7 @@ window#waybar {
 
 #workspaces button {
     padding: 0 6px;
-    color: #b4befe;
+    color: #a0a0a0;
     font-weight: 600;
     min-height: 0;
     border: none;
@@ -54,7 +54,7 @@ window#waybar {
 }
 
 #workspaces button:hover {
-    color: #b4befe;
+    color: #e0e0e0;
     background: transparent;
     transition: none;
     box-shadow: none;
@@ -63,6 +63,6 @@ window#waybar {
 #workspaces button.active {
     color: #ffffff;
     background: transparent;
-    border-bottom: 2px solid #b4befe;
+    border-bottom: 2px solid #ffffff;
     border-radius: 0 0 4px 4px;
 }
