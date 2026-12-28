@@ -57,6 +57,7 @@ AUR_DEPS=(
     ulauncher
     visual-studio-code-bin
     discord-canary
+    wayfreeze-git
 )
 
 run sudo pacman -S --needed --noconfirm "${PACMAN_DEPS[@]}"

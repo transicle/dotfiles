@@ -8,8 +8,8 @@ local BINDS = {
     {MAIN_MOD .. " + D",          hl.dsp.exec_cmd("discord-canary")},
     {MAIN_MOD .. " + I",          hl.dsp.exec_cmd("code")},
     {MAIN_MOD .. " + L",          hl.dsp.exec_cmd("ulauncher-toggle --hide-window --no-window-shadow")},
-    {MAIN_MOD .. " + SHIFT + S",  hl.dsp.exec_cmd([[sh -c 'geom=$(slurp) || exit 0; [ -n "$geom" ] && grim -g "$geom" - | tee "$HOME/Pictures/screenshot-$(date +%s).png" | wl-copy']])},
-    {MAIN_MOD .. " + SHIFT + D",  hl.dsp.exec_cmd([[sh -c 'geom=$(slurp -o) || exit 0; [ -n "$geom" ] && grim -g "$geom" - | tee "$HOME/Pictures/screenshot-$(date +%s).png" | wl-copy']])},
+    {MAIN_MOD .. " + SHIFT + S",  hl.dsp.exec_cmd("~/.config/hypr/screenshot.sh")},
+    {MAIN_MOD .. " + SHIFT + D",  hl.dsp.exec_cmd("~/.config/hypr/screenshot.sh -o")},
 
     -- Window
     {MAIN_MOD .. " + C",          hl.dsp.window.close()},
@@ -27,7 +27,8 @@ local BINDS = {
     {MAIN_MOD .. " + down",       hl.dsp.focus({ direction = "down"  })},
 
     -- Workspaces
-    {MAIN_MOD .. " + Period",     hl.dsp.focus({ workspace = 100 })},
+    {MAIN_MOD .. " + Period",         hl.dsp.focus({ workspace = 100 })},
+    {MAIN_MOD .. " + SHIFT + Period", hl.dsp.window.move({ workspace = 100 })},
     {MAIN_MOD .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" })},
     {MAIN_MOD .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" })},
 
