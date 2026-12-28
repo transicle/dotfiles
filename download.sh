@@ -27,6 +27,7 @@ bash "$repo_root/scripts/downloaders/download-zshrc.sh"
 bash "$repo_root/scripts/downloaders/download-starship.sh"
 bash "$repo_root/scripts/downloaders/download-ulauncher.sh"
 bash "$repo_root/scripts/downloaders/download-dragbox.sh"
+bash "$repo_root/scripts/downloaders/download-vscode.sh"
 
 bash "$repo_root/scripts/config/config-files.sh"
 bash "$repo_root/scripts/config/config-session.sh"
