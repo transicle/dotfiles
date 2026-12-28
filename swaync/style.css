@@ -253,11 +253,12 @@ blankwindow {
   background: transparent;
   border-bottom-left-radius: var(--border-radius);
   border-bottom-right-radius: var(--border-radius);
-  padding: 0 8px 8px 8px;
+  padding: 4px;
 }
 
+/* 4px container padding + 4px button margin = 8px around and between buttons */
 .notification-row .notification-background .notification .notification-action {
-  margin: 0 3px;
+  margin: 4px;
   padding: 0;
 }
 
