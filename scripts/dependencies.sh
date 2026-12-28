@@ -123,6 +123,31 @@ trap 'rm -f -- "$zen_script"' EXIT
 run curl -fsSL -o "$zen_script" https://github.com/zen-browser/updates-server/raw/refs/heads/main/install.sh
 run sh "$zen_script"
 
+install_monaspace_krypton_font() (
+    local font_dir="$HOME/.local/share/fonts/MonaspaceKrypton"
+    if [[ -d "$font_dir" ]] && [[ -n "$(find "$font_dir" -maxdepth 1 -type f \( -name '*.otf' -o -name '*.ttf' \) -print -quit)" ]]; then
+        echo "==> Monaspace Krypton Nerd Font is already installed in $font_dir"
+        return 0
+    fi
+
+    printf '==> Installing Monaspace Krypton Nerd Font\n'
+    local tmpdir
+    tmpdir=$(mktemp -d)
+    trap 'rm -rf -- "$tmpdir"' EXIT
+
+    run git clone --depth=1 --filter=blob:none --sparse https://github.com/githubnext/monaspace.git "$tmpdir/monaspace"
+    run git -C "$tmpdir/monaspace" sparse-checkout set "fonts/NerdFonts/Monaspace Krypton"
+
+    mkdir -p -- "$font_dir"
+    find "$tmpdir/monaspace/fonts/NerdFonts/Monaspace Krypton" -maxdepth 1 -type f \( -name '*.otf' -o -name '*.ttf' \) -exec cp -f -t "$font_dir" -- {} +
+
+    if command -v fc-cache >/dev/null; then
+        run fc-cache -f
+    fi
+)
+
+install_monaspace_krypton_font
+
 mkdir -p -- "$HOME/Downloads"
 run xdg-user-dirs-update
 
