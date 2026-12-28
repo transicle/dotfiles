@@ -53,7 +53,10 @@ local BINDS = {
 
     -- Utils
     {MAIN_MOD .. " + SHIFT + K", hl.dsp.exec_cmd("systemctl reboot")},
-    {MAIN_MOD .. " + SHIFT + L", hl.dsp.exec_cmd("systemctl reboot --firmware-setup")}
+    {MAIN_MOD .. " + SHIFT + L", hl.dsp.exec_cmd("systemctl reboot --firmware-setup")},
+
+    -- Pass Ctrl+` to active window (prevents Discord Canary's global Soundboard shortcut from hijacking it)
+    {"CTRL + grave",              hl.dsp.pass({ window = "activewindow" })}
 }
 
 for _, bind in ipairs(BINDS) do
