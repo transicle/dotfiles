@@ -69,3 +69,9 @@ hl.layer_rule({
     blur  = true,
     ignore_alpha = 0.5,
 })
+
+hl.layer_rule({
+    name    = "selection-noanim",
+    match   = { namespace = "selection" },
+    no_anim = true,
+})
