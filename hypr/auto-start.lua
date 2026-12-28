@@ -15,6 +15,7 @@ local WALLPAPER          = "hyprpaper -c ~/.config/hyprpaper/hyprpaper.conf"
 local WALLPAPER_CYCLE    = "bash ~/.config/hyprpaper/wallpaper-cycle.sh"
 local WALLPAPER_INSTANT  = "bash ~/.config/hyprpaper/instant-update.sh"
 local WAYBAR             = "waybar"
+local DRAGBOX            = "qs -c dragbox"
 
 local DISCORD = "discord-canary"
 
@@ -64,6 +65,7 @@ hl.on("hyprland.start", function()
     exec("WALLPAPER_CYCLE", WALLPAPER_CYCLE)
     exec("WALLPAPER_INSTANT", WALLPAPER_INSTANT)
     exec("WAYBAR", WAYBAR)
+    exec("DRAGBOX", DRAGBOX)
 
     -- Optional Apps
 

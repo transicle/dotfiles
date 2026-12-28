@@ -27,6 +27,7 @@ PACMAN_DEPS=(
     pipewire-alsa
     pipewire-pulse
     waybar
+    quickshell
     wireplumber
     brightnessctl
     playerctl
